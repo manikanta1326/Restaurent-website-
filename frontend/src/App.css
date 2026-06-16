@@ -1,0 +1,479 @@
+/* ==========================================
+   1. VARIABLES & RESET
+   ========================================== */
+:root {
+  --bg-main: #111827;
+  --bg-surface: #1f2937;
+  --bg-surface-hover: #2d3748;
+  --text-main: #ffffff;
+  --text-muted: #9ca3af;
+  --primary: #f97316;       /* Vibrant Orange */
+  --primary-hover: #ea580c;
+  --success: #16a34a;       /* Forest Green */
+  --success-hover: #15803d;
+  --transition: all 0.3s ease;
+  --max-width: 1200px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* Smooth scrolling when clicking Navbar links */
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif; /* Modern, cleaner font */
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================
+   2. NAVBAR
+   ========================================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px min(5%, 50px); /* Responsive horizontal padding */
+  background: var(--bg-surface);
+  position: sticky;            /* Keeps navbar fixed at top while scrolling */
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.navbar h1, .navbar .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.navbar ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  align-items: center;
+}
+
+.navbar a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.navbar a:hover {
+  color: var(--primary);
+}
+
+/* ==========================================
+   3. HERO SECTION
+   ========================================== */
+.hero {
+  text-align: center;
+  padding: clamp(80px, 15vh, 140px) 20px; /* Scales padding based on screen height */
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem); /* Dynamic resizing for mobile screens */
+  font-weight: 800;
+  
+}
+
+.hero p {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero button {
+  margin-top: 30px;
+  padding: 14px 32px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: var(--transition);
+  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.4);
+}
+
+.hero button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px); /* Subtle lift up effect */
+}
+
+/* ==========================================
+   4. ABOUT SECTION
+   ========================================== */
+.about {
+  text-align: center;
+  padding: 80px 20px;
+  background: rgba(31, 41, 55, 0.3); /* Slight contrast from main background */
+}
+
+.about h2, .menu h2, .gallery h2, .contact h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  position: relative;
+  display: inline-block;
+}
+
+/* Adds a nice small underline accent under section headings */
+.about h2::after, .menu h2::after, .gallery h2::after, .contact h2::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+.about-text {
+  max-width: 650px;
+  margin: 20px auto;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #9ca3af; /* Soft gray for high-end readability */
+  text-align: center;
+}
+/* ==========================================
+   5. MENU SECTION (With Image support!)
+   ========================================== */
+.menu {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.menu-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Widened to fit images neatly */
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.menu-card {
+  background: var(--bg-surface);
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  background: var(--bg-surface-hover);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Container to make sure images don't break layout */
+.menu-image-wrapper {
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.menu-item-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.menu-card:hover .menu-item-image {
+  transform: scale(1.05); /* Zooms image slightly on card hover */
+}
+
+.menu-card h3 {
+  margin-bottom: 8px;
+  font-size: 1.3rem;
+}
+
+.menu-card p {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  margin-top: auto; /* Pushes the price and button to the bottom evenly */
+}
+
+.menu-card button {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.menu-card button:hover {
+  background: var(--primary);
+  color: white;
+}
+
+
+
+/* ==========================================
+   7. CONTACT SECTION
+   ========================================== */
+.contact {
+  text-align: center;
+  padding: 80px 20px;
+  background: rgba(31, 41, 55, 0.3);
+}
+
+.contact-content {
+  margin-top: 30px;
+}
+
+.contact p {
+  margin: 8px 0;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.contact button {
+  margin-top: 25px;
+  padding: 14px 32px;
+  border: none;
+  background: var(--success);
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+}
+
+.contact button:hover {
+  background: var(--success-hover);
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   8. FOOTER
+   ========================================== */
+.footer {
+  background: var(--bg-surface);
+  text-align: center;
+  padding: 25px 20px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================
+   9. MOBILE RESPONSIVENESS
+   ========================================== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 20px;
+  }
+  
+  .navbar ul {
+    gap: 15px;
+    font-size: 0.95rem;
+  }
+
+  .about, .menu, .gallery, .contact {
+    padding: 60px 15px;
+  }
+}
+
+/* ==========================================
+   ADMIN DASHBOARD LAYOUT
+   ========================================== */
+.admin-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 20px;
+  margin-bottom: 30px;
+}
+
+.admin-header h2 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* ==========================================
+   STATS CARDS
+   ========================================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background: #1f2937;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card h3 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9ca3af;
+  margin-bottom: 10px;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #f97316; /* Matches your accent primary color */
+}
+
+/* ==========================================
+   TABLES & SECTIONS
+   ========================================== */
+.table-section {
+  margin-bottom: 40px;
+}
+
+.table-section h3 {
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  color: #f3f4f6;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto; /* Handles responsiveness if layout breaks on tiny screens */
+  background: #1f2937;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-table th {
+  background: #111827;
+  padding: 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9ca3af;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.admin-table td {
+  padding: 16px;
+  font-size: 0.95rem;
+  color: #e5e7eb;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.order-total {
+  font-weight: 700;
+  color: #f97316;
+}
+
+.badge-guests {
+  background: rgba(249, 115, 22, 0.1);
+  color: #f97316;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* ==========================================
+   INTERACTIVE ELEMENTS & BUTTONS
+   ========================================== */
+/* Dropdown Selector styling */
+.status-select {
+  background: #111827;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.status-select:focus {
+  border-color: #f97316;
+}
+
+/* Action Buttons */
+.btn-logout {
+  background: transparent;
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-logout:hover {
+  background: #ef4444;
+  color: white;
+}
+
+.btn-delete {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-delete:hover {
+  background: #ef4444;
+  color: white;
+}
